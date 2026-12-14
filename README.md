@@ -74,6 +74,12 @@ The Git directory is where Git stores the metadata and object database for your 
 
 Pro Git: [What is Git?](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)
 
+### Cheat Sheets
+
+Documentation: [Git Cheat Sheet](https://git-scm.com/cheat-sheet)
+
+GitHub: [Git Cheat Sheet](https://education.github.com/git-cheat-sheet-education.pdf)
+
 ---
 
 Text and figures taken from [*Pro Git*](https://git-scm.com/book) by Scott Chacon and Ben Straub, licensed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-ncsa/3.0). This guide is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
