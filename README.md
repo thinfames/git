@@ -28,19 +28,19 @@ git <command> --help
 
 ### Version Control
 
-Local Version Control Systems
+#### Local Version Control Systems
 
 Local VCSs have a database that keeps all the changes to files under revision control.
 
 ![Local version control diagram](/assets/images/local.svg)
 
-Centralized Version Control Systems
+#### Centralized Version Control Systems
 
 A single server contains all the versioned files, clients check out files from that central place.
 
 ![Centralized version control diagram](/assets/images/centralized.svg)
 
-Distributed Version Control Systems
+#### Distributed Version Control Systems
 
 Every client checks out a full mirror of the repository, including its full history. Every clone is a full backup of all the data.
 
