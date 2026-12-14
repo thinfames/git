@@ -32,6 +32,8 @@ git <verb> -h
 git <verb> --help #= git help <verb>
 ```
 
+Pro Git: [Getting Help](https://git-scm.com/book/en/v2/Getting-Started-Getting-Help)
+
 ### Version Control Systems
 
 #### Centralized Version Control Systems
