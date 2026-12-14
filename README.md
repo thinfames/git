@@ -4,9 +4,9 @@
 
 ### Setup
 
-All variants: [Install](https://git-scm.com/install/)
-
 Simplest way on Windows: `winget install --id Git.Git -e --source winget`
+
+Documentation: [Install](https://git-scm.com/install/)
 
 Pro Git: [Installing Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 
