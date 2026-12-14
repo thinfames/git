@@ -28,4 +28,4 @@ git <command> --help
 
 ---
 
-This guide is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Figures taken from *Pro Git* by Scott Chacon and Ben Straub, licensed under CC [BY-NC-SA 3.0](https://creativecommons.org/licenses/by-ncsa/3.0) [Book](git-scm.com/book).
+This guide is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Figures taken from [*Pro Git*](git-scm.com/book) by Scott Chacon and Ben Straub, licensed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-ncsa/3.0).
