@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="title desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="title">Storing data as changes (deltas)</title>
+  <desc id="desc">Five versions over time. Each file is stored once in full; later versions store only the changes (deltas) to the previous state.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#D5DBE3"/>
+    </pattern>
+    <linearGradient id="doc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14B0A6"/>
+      <stop offset="1" stop-color="#0A7A86"/>
+    </linearGradient>
+    <linearGradient id="docFold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7FDCD3"/>
+      <stop offset="1" stop-color="#3FBFB4"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.08"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <filter id="docShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0A7A86" flood-opacity="0.25"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#0E9C96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <!-- Document icon, 120 x 160 at origin -->
+    <g id="docIcon">
+      <path d="M10 0 h78 l32 32 v118 a10 10 0 0 1 -10 10 h-100 a10 10 0 0 1 -10 -10 v-140 a10 10 0 0 1 10 -10 z" fill="url(#doc)" filter="url(#docShadow)"/>
+      <path d="M88 0 v22 a10 10 0 0 0 10 10 h22 z" fill="url(#docFold)"/>
+      <line x1="22" y1="58" x2="80" y2="58" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+      <g stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.45">
+        <line x1="22" y1="80" x2="98" y2="80"/>
+        <line x1="22" y1="102" x2="90" y2="102"/>
+        <line x1="22" y1="124" x2="70" y2="124"/>
+      </g>
+    </g>
+
+    <!-- Monitor icon, 32 x 30 -->
+    <g id="monitorIcon" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="32" height="22" rx="3.5"/>
+      <path d="M11 29 h10 M16 22 v7"/>
+    </g>
+  <filter id="pillShadow" x="-30%" y="-80%" width="160%" height="280%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.07"/></filter>
+    <marker id="garrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1 L9 5 L1 9 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+  </style>
+  <rect x="20" y="20" width="920" height="500" rx="24" fill="#F7F8FA"/><rect x="20" y="20" width="920" height="500" rx="24" fill="url(#dots)"/><rect x="20.5" y="20.5" width="919" height="499" rx="23.5" fill="none" stroke="#E1E6ED"/>
+  <text x="60" y="66" class="sans" font-size="12" font-weight="600" letter-spacing="2" fill="#0E9C96">STORING DELTAS</text>
+  <text x="900" y="66" class="sans" font-size="13" font-weight="500" fill="#64748B" text-anchor="end">Checkins over time</text>
+  <line x1="60" y1="96" x2="896" y2="96" stroke="#94A3B8" stroke-width="2" marker-end="url(#garrow)"/>
+  <rect x="60" y="138" width="140" height="44" rx="22" fill="#0E9C96"/>
+  <text x="130" y="166" class="mono" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Version 1</text>
+  <rect x="235" y="138" width="140" height="44" rx="22" fill="#0E9C96"/>
+  <text x="305" y="166" class="mono" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Version 2</text>
+  <rect x="410" y="138" width="140" height="44" rx="22" fill="#0E9C96"/>
+  <text x="480" y="166" class="mono" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Version 3</text>
+  <rect x="585" y="138" width="140" height="44" rx="22" fill="#0E9C96"/>
+  <text x="655" y="166" class="mono" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Version 4</text>
+  <rect x="760" y="138" width="140" height="44" rx="22" fill="#0E9C96"/>
+  <text x="830" y="166" class="mono" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Version 5</text>
+  <line x1="305" y1="182" x2="305" y2="434" stroke="#E1E6ED" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <line x1="480" y1="182" x2="480" y2="434" stroke="#E1E6ED" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <line x1="655" y1="182" x2="655" y2="434" stroke="#E1E6ED" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <line x1="830" y1="182" x2="830" y2="434" stroke="#E1E6ED" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <line x1="200" y1="250" x2="232" y2="250" stroke="#94A3B8" stroke-width="2" marker-end="url(#garrow)"/>
+  <line x1="375" y1="250" x2="582" y2="250" stroke="#94A3B8" stroke-width="2" marker-end="url(#garrow)"/>
+  <rect x="60.0" y="226.0" width="140" height="48" rx="24" fill="#FFFFFF" stroke="#CBD3DD" stroke-width="1.4" filter="url(#pillShadow)"/>
+  <text x="130" y="256" class="mono" font-size="17" font-weight="600" fill="#1E293B" text-anchor="middle">File A</text>
+  <rect x="235.0" y="226.0" width="140" height="48" rx="24" fill="#E8F7F6" stroke="#0E9C96" stroke-width="1.6"/>
+  <text x="305" y="256" class="mono" font-size="17" font-weight="600" fill="#0B5F66" text-anchor="middle">Δ1</text>
+  <rect x="585.0" y="226.0" width="140" height="48" rx="24" fill="#E8F7F6" stroke="#0E9C96" stroke-width="1.6"/>
+  <text x="655" y="256" class="mono" font-size="17" font-weight="600" fill="#0B5F66" text-anchor="middle">Δ2</text>
+  <line x1="200" y1="330" x2="582" y2="330" stroke="#94A3B8" stroke-width="2" marker-end="url(#garrow)"/>
+  <line x1="725" y1="330" x2="757" y2="330" stroke="#94A3B8" stroke-width="2" marker-end="url(#garrow)"/>
+  <rect x="60.0" y="306.0" width="140" height="48" rx="24" fill="#FFFFFF" stroke="#CBD3DD" stroke-width="1.4" filter="url(#pillShadow)"/>
+  <text x="130" y="336" class="mono" font-size="17" font-weight="600" fill="#1E293B" text-anchor="middle">File B</text>
+  <rect x="585.0" y="306.0" width="140" height="48" rx="24" fill="#E8F7F6" stroke="#0E9C96" stroke-width="1.6"/>
+  <text x="655" y="336" class="mono" font-size="17" font-weight="600" fill="#0B5F66" text-anchor="middle">Δ1</text>
+  <rect x="760.0" y="306.0" width="140" height="48" rx="24" fill="#E8F7F6" stroke="#0E9C96" stroke-width="1.6"/>
+  <text x="830" y="336" class="mono" font-size="17" font-weight="600" fill="#0B5F66" text-anchor="middle">Δ2</text>
+  <line x1="200" y1="410" x2="232" y2="410" stroke="#94A3B8" stroke-width="2" marker-end="url(#garrow)"/>
+  <line x1="375" y1="410" x2="407" y2="410" stroke="#94A3B8" stroke-width="2" marker-end="url(#garrow)"/>
+  <line x1="550" y1="410" x2="757" y2="410" stroke="#94A3B8" stroke-width="2" marker-end="url(#garrow)"/>
+  <rect x="60.0" y="386.0" width="140" height="48" rx="24" fill="#FFFFFF" stroke="#CBD3DD" stroke-width="1.4" filter="url(#pillShadow)"/>
+  <text x="130" y="416" class="mono" font-size="17" font-weight="600" fill="#1E293B" text-anchor="middle">File C</text>
+  <rect x="235.0" y="386.0" width="140" height="48" rx="24" fill="#E8F7F6" stroke="#0E9C96" stroke-width="1.6"/>
+  <text x="305" y="416" class="mono" font-size="17" font-weight="600" fill="#0B5F66" text-anchor="middle">Δ1</text>
+  <rect x="410.0" y="386.0" width="140" height="48" rx="24" fill="#E8F7F6" stroke="#0E9C96" stroke-width="1.6"/>
+  <text x="480" y="416" class="mono" font-size="17" font-weight="600" fill="#0B5F66" text-anchor="middle">Δ2</text>
+  <rect x="760.0" y="386.0" width="140" height="48" rx="24" fill="#E8F7F6" stroke="#0E9C96" stroke-width="1.6"/>
+  <text x="830" y="416" class="mono" font-size="17" font-weight="600" fill="#0B5F66" text-anchor="middle">Δ3</text>
+  <rect x="60" y="470" width="40" height="22" rx="11" fill="#FFFFFF" stroke="#CBD3DD" stroke-width="1.4"/>
+  <text x="112" y="486" class="sans" font-size="13" fill="#475569">Original file, stored in full</text>
+  <rect x="339.4" y="470" width="40" height="22" rx="11" fill="#E8F7F6" stroke="#0E9C96" stroke-width="1.4"/>
+  <text x="391.4" y="486" class="sans" font-size="13" fill="#475569">Δ  Stored change to the previous state</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplNzY2NGZmOS02YWJlLTQ0YzEtYmZjZC0xYWZmODA2N2NiNGUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEUNlt65IA/zwIOKcVKs3LQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjNjc1YmU5NC03MmQ4LTQ1YmMtYTQwMS1lMzY2MDYzYTY1ZDZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNowAx1qYG2KK3d5iITCsHN1QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggZX8YQpKmNo9bO8I06UdqIWRPYgMgUtUg7JWdGcXtQ42kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKufad+gA6Z69jWmX2MAFQYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFQaVbkL2GXtGaN35hFxa5JwummUCSyL3UsjYL0FWk/GZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSJCZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU3NjY0ZmY5LTZhYmUtNDRjMS1iZmNkLTFhZmY4MDY3Y2I0ZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjM2YWViYzY0LWE2ODMtNGM2Zi1hZGFiLWZiM2Q2NTJlMTY1N3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBlfxhCkqY2j1s7wjTpR2ohZE9iAyBS1SDslZ0Zxe1DjaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggI8jlv+hje4IcdUy5izSh+ZJiT5G8J/xjqOPX7mem9seiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggFo5/LB4UtRJqcEsxcXSgndbWzMWdqGmnhC/WM1tcqnJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOkSlpIvHE+nbBDrsEiqPYt30gPafu2cOfYt9FINX7OUc4EtwkLYQ5mFrImQkZJPkVUJ+n9YafR13BJZ8p9DV3A=</c2pa:manifest></metadata></svg>
