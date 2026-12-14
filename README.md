@@ -19,7 +19,7 @@ git config --global init.defaultBranch main
 git config --global --list
 ```
 
-[git-config Documentation](https://git-scm.com/docs/git-config)
+Documentation: [git-config](https://git-scm.com/docs/git-config)
 
 ### Help
 
