@@ -28,7 +28,8 @@ Pro Git: [First-Time Git Setup](https://git-scm.com/book/en/v2/Getting-Started-F
 
 ```
 git --help
-git <command> --help
+git <verb> -h
+git <verb> --help #= git help <verb>
 ```
 
 ### Version Control Systems
