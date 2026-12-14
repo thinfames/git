@@ -17,6 +17,7 @@ git config --global user.name "User Name"
 git config --global user.email username@example.com
 git config --global init.defaultBranch main
 git config --global --list
+git config --list --show-origin
 ```
 
 Documentation: [git-config](https://git-scm.com/docs/git-config)
