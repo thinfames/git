@@ -54,8 +54,20 @@ Git thinks of its data more like a stream of snapshots. To be efficient, if file
 
 ![Snapshot-based version control diagram](/assets/images/snapshots.svg)
 
+#### The Three States
+
+Git has three main states that your files can reside in: *modified*, *staged*, and *committed*.
+
+The working tree is a single checkout of one version of the project. These files are pulled out of the compressed database in the Git directory and placed on disk for you to use or modify.
+
+The staging area is a file, generally contained in your Git directory, that stores information about what will go into your next commit. Its technical name in Git parlance is the “index”, but the phrase “staging area” works just as well.
+
+The Git directory is where Git stores the metadata and object database for your project. This is the most important part of Git, and it is what is copied when you *clone* a repository from another computer.
+
+![Working tree, staging area, and Git directory](/assets/images/areas.svg)
+
 [What is Git?](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)
 
 ---
 
-Figures taken from [*Pro Git*](https://git-scm.com/book) by Scott Chacon and Ben Straub, licensed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-ncsa/3.0). This guide is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Text and figures taken from [*Pro Git*](https://git-scm.com/book) by Scott Chacon and Ben Straub, licensed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-ncsa/3.0). This guide is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
