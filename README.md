@@ -78,6 +78,36 @@ The Git directory is where Git stores the metadata and object database for your 
 
 Pro Git: [What is Git?](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)
 
+### Getting a Git Repository
+
+You get a local Git repository either by turning an existing directory into one with `git init` or by copying an existing repository with `git clone`.
+
+#### Initializing a Repository
+
+
+
+```
+PS D:\playground> mkdir my_project
+
+    Verzeichnis: D:\playground
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d----          14.12.2026    16:31                my_project
+
+PS D:\playground> cd .\my_project\
+PS D:\playground\my_project> git init
+Initialized empty Git repository in D:/playground/my_project/.git/
+PS D:\playground\my_project> git status
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+```
+
+#### Cloning an Existing Repository
+
 ### Cheat Sheets
 
 Documentation: [Git Cheat Sheet](https://git-scm.com/cheat-sheet)
