@@ -8,7 +8,7 @@ All variants: [Install](https://git-scm.com/install/)
 
 Simplest way on Windows: `winget install --id Git.Git -e --source winget`
 
-[Installing Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
+Pro Git: [Installing Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 
 ### First Steps
 
@@ -42,7 +42,7 @@ Every client checks out a full mirror of the repository, including its full hist
 
 ![Distributed version control diagram](/assets/images/distributed.svg)
 
-[About Version Control](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)
+Pro Git: [About Version Control](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control)
 
 #### Delta-based Version Control
 
@@ -68,7 +68,7 @@ The Git directory is where Git stores the metadata and object database for your 
 
 ![Working tree, staging area, and Git directory](/assets/images/areas.svg)
 
-[What is Git?](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)
+Pro Git: [What is Git?](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)
 
 ---
 
