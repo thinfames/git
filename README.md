@@ -110,6 +110,8 @@ nothing to commit (create/copy files and use "git add" to track)
 
 ### Cheat Sheets
 
+![State Flow](/assets/images/state-flow.svg)
+
 Documentation: [Git Cheat Sheet](https://git-scm.com/cheat-sheet)
 
 GitHub: [Git Cheat Sheet](https://education.github.com/git-cheat-sheet-education.pdf)
