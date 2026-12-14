@@ -108,6 +108,23 @@ nothing to commit (create/copy files and use "git add" to track)
 
 #### Cloning an Existing Repository
 
+```
+PS D:\playground> git clone https://github.com/github/training-kit my_clone
+Cloning into 'my_clone'...
+remote: Enumerating objects: 20991, done.
+remote: Counting objects: 100% (13/13), done.
+remote: Compressing objects: 100% (12/12), done.
+remote: Total 20991 (delta 6), reused 1 (delta 1), pack-reused 20978 (from 2)
+Receiving objects: 100% (20991/20991), 359.79 MiB | 13.29 MiB/s, done.
+Resolving deltas: 100% (12576/12576), done.
+PS D:\playground> cd .\my_clone\
+PS D:\playground\my_clone> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+```
+
 ### Cheat Sheets
 
 ![State Flow](/assets/images/state-flow.svg)
