@@ -46,13 +46,13 @@ Every client checks out a full mirror of the repository, including its full hist
 
 The classic way VCSs store information is as a list of file-based changes. They store a set of files and the changes made to the base version of each file over time.
 
-![Delta-based version control diagram](/assets/images/deltas.png)
+![Delta-based version control diagram](/assets/images/deltas.svg)
 
 #### Snapshot-based Version Control
 
 Git thinks of its data more like a stream of snapshots. To be efficient, if files have not changed, Git just stores a link to identical files it has already stored.
 
-![Snapshot-based version control diagram](/assets/images/snapshots.png)
+![Snapshot-based version control diagram](/assets/images/snapshots.svg)
 
 [What is Git?](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)
 
