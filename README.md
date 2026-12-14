@@ -22,6 +22,8 @@ git config --list --show-origin
 
 Documentation: [git-config](https://git-scm.com/docs/git-config)
 
+Pro Git: [First-Time Git Setup](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup)
+
 ### Help
 
 ```
