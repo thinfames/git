@@ -58,4 +58,4 @@ Git thinks of its data more like a stream of snapshots. To be efficient, if file
 
 ---
 
-This guide is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Figures taken from [*Pro Git*](git-scm.com/book) by Scott Chacon and Ben Straub, licensed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-ncsa/3.0).
+This guide is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Figures taken from [*Pro Git*](https://git-scm.com/book) by Scott Chacon and Ben Straub, licensed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-ncsa/3.0).
