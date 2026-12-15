@@ -84,8 +84,6 @@ You get a local Git repository either by turning an existing directory into one 
 
 #### Initializing a Repository
 
-
-
 ```
 PS D:\playground> mkdir my_project
 
@@ -124,6 +122,10 @@ Your branch is up to date with 'origin/main'.
 
 nothing to commit, working tree clean
 ```
+
+### Recording Changes to the Repository
+
+![The lifecycle of the status of your files](/assets/images/lifecycle.svg)
 
 ### Cheat Sheets
 
