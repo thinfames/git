@@ -96,12 +96,6 @@ d----          14.12.2026    16:31                my_project
 PS D:\playground> cd .\my_project\
 PS D:\playground\my_project> git init
 Initialized empty Git repository in D:/playground/my_project/.git/
-PS D:\playground\my_project> git status
-On branch main
-
-No commits yet
-
-nothing to commit (create/copy files and use "git add" to track)
 ```
 
 #### Cloning an Existing Repository
@@ -115,6 +109,22 @@ remote: Compressing objects: 100% (12/12), done.
 remote: Total 20991 (delta 6), reused 1 (delta 1), pack-reused 20978 (from 2)
 Receiving objects: 100% (20991/20991), 359.79 MiB | 13.29 MiB/s, done.
 Resolving deltas: 100% (12576/12576), done.
+```
+
+### Recording Changes to the Repository
+
+Determine which files are in which state with `git status`:
+
+```
+PS D:\playground\my_project> git status
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+```
+
+```
 PS D:\playground> cd .\my_clone\
 PS D:\playground\my_clone> git status
 On branch main
@@ -123,9 +133,259 @@ Your branch is up to date with 'origin/main'.
 nothing to commit, working tree clean
 ```
 
-### Recording Changes to the Repository
+Tracking new files with `git add`:
+
+```
+PS D:\playground\my_project> echo 'My Project' > README
+PS D:\playground\my_project> git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        README
+
+nothing added to commit but untracked files present (use "git add" to track)
+PS D:\playground\my_project> git add README
+PS D:\playground\my_project> git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   README
+```
+
+Changing a previously tracked file and then run `git status`:
+
+```
+
+PS D:\playground\my_project> echo "Contribution" >> file2
+PS D:\playground\my_project> cat file2
+2
+Contribution
+PS D:\playground\my_project> git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   README
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   file2
+```
+
+`git add` and then `git status`:
+
+```
+PS D:\playground\my_project> git add file2
+PS D:\playground\my_project> git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   README
+        modified:   file2
+```
+
+Changing a staged file:
+
+```
+PS D:\playground\my_project> echo "Next contribution" >> file2
+PS D:\playground\my_project> git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   README
+        modified:   file2
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   file2
+
+PS D:\playground\my_project> git add file2
+PS D:\playground\my_project> git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   README
+        modified:   file2
+```
+
+⚠️ `git add`: Rather “add precisely this content to the next commit” than “add this file to the project”.
+
+Short status with `git status -s` or `git status --short`:
+
+```
+PS D:\playground\my_project> git status -s
+A  README
+M  file2
+```
+
+Seeing what has been changed but not yet staged with `git diff`. And what has been staged that is are about to be commited with `git diff --staged`.
+
+```
+PS D:\playground\my_project> echo "3rd contribution" >> file2
+PS D:\playground\my_project> git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   README
+        modified:   file2
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   file2
+
+PS D:\playground\my_project> git diff
+diff --git a/file2 b/file2
+index aaeaa6b..d900ea0 100644
+--- a/file2
++++ b/file2
+@@ -1,3 +1,4 @@
+ 2
+ Contribution
+ Next contribution
++3rd contribution
+PS D:\playground\my_project> git diff --staged
+diff --git a/README b/README
+new file mode 100644
+index 0000000..56266d3
+--- /dev/null
++++ b/README
+@@ -0,0 +1 @@
++My Project
+diff --git a/file2 b/file2
+index 0cfbf08..aaeaa6b 100644
+--- a/file2
++++ b/file2
+@@ -1 +1,3 @@
+ 2
++Contribution
++Next contribution
+```
+
+Every time you perform a commit, you’re recording a snapshot of your project that you can revert to or compare to later.
+
+```
+PS D:\playground\my_project> git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   README
+        modified:   file2
+
+PS D:\playground\my_project> git commit -m "My 1st commit"
+[main 48d47dd] My 1st commit
+ 2 files changed, 4 insertions(+)
+ create mode 100644 README
+PS D:\playground\my_project> git status
+On branch main
+nothing to commit, working tree clean
+```
+
+Adding the `-a` option to the `git commit` command makes Git automatically stage every file that is already tracked before doing the commit, letting you skip the `git add` part:
+
+```
+PS D:\playground\my_project> echo "4th contribution" >> file2
+PS D:\playground\my_project> git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   file2
+
+no changes added to commit (use "git add" and/or "git commit -a")
+PS D:\playground\my_project> git commit -a -m 'Commit without add'
+[main caf6a0a] Commit without add
+ 1 file changed, 1 insertion(+)
+PS D:\playground\my_project> git status
+On branch main
+nothing to commit, working tree clean
+```
+
+The `git rm` command removes a file from the staging area:
+
+```
+PS D:\playground\my_project> echo "Test File 3" > todel
+PS D:\playground\my_project> git status
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        todel
+
+nothing added to commit but untracked files present (use "git add" to track)
+PS D:\playground\my_project> git add todel
+PS D:\playground\my_project> git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   todel
+
+PS D:\playground\my_project> del todel
+PS D:\playground\my_project> git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   todel
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        deleted:    todel
+
+PS D:\playground\my_project> git rm todel
+rm 'todel'
+PS D:\playground\my_project> git status
+On branch main
+nothing to commit, working tree clean
+```
+
+If you modified the file or had already added it to the staging area, you must force the removal with the `-f` option:
+
+```
+PS D:\playground\my_project> echo "Test File 3" > todel
+PS D:\playground\my_project> git status
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        todel
+
+nothing added to commit but untracked files present (use "git add" to track)
+PS D:\playground\my_project> git rm todel
+fatal: pathspec 'todel' did not match any files
+PS D:\playground\my_project> git add todel
+PS D:\playground\my_project> echo "Later added text" >> todel
+PS D:\playground\my_project> git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   todel
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   todel
+
+PS D:\playground\my_project> git rm todel
+error: the following file has staged content different from both the
+file and the HEAD:
+    todel
+(use -f to force removal)
+PS D:\playground\my_project> git rm -f todel
+rm 'todel'
+PS D:\playground\my_project> git status
+On branch main
+nothing to commit, working tree clean
+```
 
 ![The lifecycle of the status of your files](/assets/images/lifecycle.svg)
+
+Pro Git: [Recording Changes to the Repository](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository)
 
 ### Cheat Sheets
 
