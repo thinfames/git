@@ -12,12 +12,37 @@ Pro Git: [Installing Git](https://git-scm.com/book/en/v2/Getting-Started-Install
 
 ### First Steps
 
-```
-git config --global user.name "User Name"
-git config --global user.email username@example.com
-git config --global init.defaultBranch main
-git config --global --list
-git config --list --show-origin
+```bash
+$ git config --global user.name "User Name"
+$ git config --global user.email username@example.com
+$ git config --global init.defaultBranch main
+$ git config --global --list
+user.name=User Name
+user.email=username@example.com
+init.defaultbranch=main
+$ git config --list --show-origin
+file:C:/Program Files/Git/etc/gitconfig diff.astextplain.textconv=astextplain
+file:C:/Program Files/Git/etc/gitconfig filter.lfs.clean=git-lfs clean -- %f
+file:C:/Program Files/Git/etc/gitconfig filter.lfs.smudge=git-lfs smudge -- %f
+file:C:/Program Files/Git/etc/gitconfig filter.lfs.process=git-lfs filter-process
+file:C:/Program Files/Git/etc/gitconfig filter.lfs.required=true
+file:C:/Program Files/Git/etc/gitconfig http.sslbackend=schannel
+file:C:/Program Files/Git/etc/gitconfig core.autocrlf=true
+file:C:/Program Files/Git/etc/gitconfig core.fscache=true
+file:C:/Program Files/Git/etc/gitconfig core.symlinks=false
+file:C:/Program Files/Git/etc/gitconfig pull.rebase=false
+file:C:/Program Files/Git/etc/gitconfig credential.helper=manager
+file:C:/Program Files/Git/etc/gitconfig credential.https://dev.azure.com.usehttppath=true
+file:C:/Program Files/Git/etc/gitconfig init.defaultbranch=master
+file:C:/Users/apadefmathias/.gitconfig  user.name=User Name
+file:C:/Users/apadefmathias/.gitconfig  user.email=username@example.com
+file:C:/Users/apadefmathias/.gitconfig  init.defaultbranch=main
+file:.git/config        core.repositoryformatversion=0
+file:.git/config        core.filemode=false
+file:.git/config        core.bare=false
+file:.git/config        core.logallrefupdates=true
+file:.git/config        core.symlinks=false
+file:.git/config        core.ignorecase=true
 ```
 
 Documentation: [git-config](https://git-scm.com/docs/git-config)
